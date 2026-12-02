@@ -5,6 +5,7 @@ import SiteLayout from '@components/layout/SiteLayout';
 import AreaHero from '@components/sections/AreaHero';
 import { OnPageNavigation } from '@components/sections/DetailPage';
 import InteriorServices from '@components/sections/InteriorServices';
+import QuoteForm from '@components/sections/QuoteForm';
 import Qualifications from '@components/sections/Qualifications';
 import Questions from '@components/sections/Questions';
 import ServiceLink from '@components/sections/ServiceLink';
@@ -15,6 +16,7 @@ import { interiorIllustration } from '@data/images';
 import { buildService } from '@data/schemas';
 import { INTERIOR_SERVICES } from '@data/services';
 import styles from '@/styles/City.module.css';
+import contactStyles from '@/styles/Contact.module.css';
 import siteStyles from '@/styles/Site.module.css';
 
 const responsiveIllustration = {
@@ -58,6 +60,7 @@ const workSteps = [
 
 export default function CityPage({ city }: { city: CityPageContent }) {
   const { name, href, postalCode, title, metaDescription, project, optimizedImages } = city;
+  const heroQuote = city.slug === 'gisors' || city.slug === 'cergy';
   const photo = project?.photo ?? (optimizedImages ? responsiveIllustration : interiorIllustration);
   const questions = getCityQuestions(city);
   const sections = project
@@ -84,7 +87,14 @@ export default function CityPage({ city }: { city: CityPageContent }) {
           title={<>Artisane peintre <em>à {name}.</em></>}
           description={<><ServiceLink service="peinture">Peinture intérieure</ServiceLink>, enduits de ratissage, pose de papier peint et vinyle adhésif décoratif.</>}
           photo={project ? { ...photo, caption: { title: project.title, detail: `Chantier à ${name}` } } : photo}
-        />
+        >
+          {heroQuote ? (
+            <div id="devis-hero" className={contactStyles.heroQuote} tabIndex={-1}>
+              <h2 id="quote-title" className={contactStyles.formTitle}>Votre demande de devis</h2>
+              <QuoteForm city={name} />
+            </div>
+          ) : undefined}
+        </AreaHero>
 
         <Qualifications />
         <OnPageNavigation sections={sections} />

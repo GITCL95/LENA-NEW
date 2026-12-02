@@ -2,6 +2,15 @@
   background: var(--white);
 }
 
+.heroQuote {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: var(--white);
+  scroll-margin-top: 6rem;
+}
+
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
