@@ -46,26 +46,25 @@ export default function AreaHero({ id, children, breadcrumb, breadcrumbParent, e
           </div>
           <p className={siteStyles.heroNote}>Devis gratuit sous 24&nbsp;h après visite.</p>
         </div>
-        {children ?? (
-          <figure className={caption ? styles.heroPhoto : `${styles.heroPhoto} ${styles.illustration}`}>
-            {srcSet ? (
-              <img
-                src={src}
-                srcSet={srcSet}
-                sizes={photoSizes}
-                alt={alt}
-                fetchPriority="high"
-                decoding="async"
-                className={styles.responsiveHeroPhoto}
-              />
-            ) : (
-              <Image src={src} alt={alt} fill priority sizes={photoSizes} />
-            )}
-            <figcaption>
-              {caption ? <><span>{caption.title}</span><small>{caption.detail}</small></> : 'Photo d’illustration'}
-            </figcaption>
-          </figure>
-        )}
+        <figure className={caption ? styles.heroPhoto : `${styles.heroPhoto} ${styles.illustration}`}>
+          {srcSet ? (
+            <img
+              src={src}
+              srcSet={srcSet}
+              sizes={photoSizes}
+              alt={alt}
+              fetchPriority="high"
+              decoding="async"
+              className={styles.responsiveHeroPhoto}
+            />
+          ) : (
+            <Image src={src} alt={alt} fill priority sizes={photoSizes} />
+          )}
+          <figcaption>
+            {caption ? <><span>{caption.title}</span><small>{caption.detail}</small></> : 'Photo d’illustration'}
+          </figcaption>
+        </figure>
+        {children}
       </div>
     </section>
   );
