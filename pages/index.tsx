@@ -3,7 +3,7 @@ import SEO from '@components/layout/SEO';
 import SiteLayout, { ArrowLink, QuoteButton } from '@components/layout/SiteLayout';
 import { CLIENT, PONTOISE_PATH, PORTFOLIO_PATH } from '@data/client';
 import { PONTOISE } from '@data/cities';
-import { interiorIllustration, panoramicWallpaper, workPortrait } from '@data/images';
+import { panoramicWallpaper, workPortrait } from '@data/images';
 import Qualifications from '@components/sections/Qualifications';
 import ServiceLink from '@components/sections/ServiceLink';
 import { INTERIOR_SERVICES, serviceHref } from '@data/services';
@@ -55,8 +55,8 @@ export default function Home() {
             <p className={siteStyles.heroNote}>Devis gratuit sous 24&nbsp;h après visite.</p>
           </div>
           <figure className={styles.heroPhoto}>
-            <Image {...interiorIllustration} fill priority />
-            <figcaption>Photo d’illustration</figcaption>
+            <Image src={PONTOISE.project.photo.src} alt={PONTOISE.project.photo.alt} fill priority sizes="(max-width: 920px) 90vw, 48vw" />
+            <figcaption>Salon peint par Léna à Pontoise</figcaption>
           </figure>
         </section>
 

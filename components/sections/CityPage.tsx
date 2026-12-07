@@ -9,8 +9,8 @@ import QuoteForm from '@components/sections/QuoteForm';
 import Qualifications from '@components/sections/Qualifications';
 import Questions from '@components/sections/Questions';
 import ServiceLink from '@components/sections/ServiceLink';
-import type { CityPageContent, CityProject } from '@data/cities';
-import { CLIENT, ZONES_PATH } from '@data/client';
+import { PONTOISE, type CityPageContent, type CityProject } from '@data/cities';
+import { CLIENT, PONTOISE_PATH, PORTFOLIO_PATH, ZONES_PATH } from '@data/client';
 import { getCityQuestions } from '@data/faq';
 import { interiorIllustration } from '@data/images';
 import { buildService } from '@data/schemas';
@@ -24,6 +24,24 @@ const responsiveIllustration = {
   src: '/assets/img/hero-1024.webp',
   srcSet: '/assets/img/hero-640.webp 640w, /assets/img/hero-1024.webp 1024w',
 };
+const projectExamples = {
+  cergy: {
+    photo: {
+      ...PONTOISE.project.photo,
+      caption: { title: 'Peinture d’un salon', detail: 'Chantier de Léna à Pontoise' },
+    },
+    link: { label: 'Voir le salon réalisé à Pontoise', href: `${PONTOISE_PATH}#realisation` },
+  },
+  gisors: {
+    photo: {
+      src: '/assets/img/realisations/renovation-master-bedroom/renovation-master-bedroom-5.webp',
+      alt: 'Chambre rénovée par Léna avec murs terracotta et parquet en bois',
+      caption: { title: 'Peinture d’une chambre', detail: 'Réalisation de Léna Rénove' },
+    },
+    link: { label: 'Voir la peinture de cette chambre', href: `${PORTFOLIO_PATH}#chambre-terracotta` },
+  },
+};
+
 const compactLogo = { src: '/assets/img/logo-250.webp', width: 250, height: 221 };
 const serviceAreaHub = { label: 'Zones d’intervention', href: ZONES_PATH };
 const citySections = [
@@ -60,7 +78,8 @@ const workSteps = [
 
 export default function CityPage({ city }: { city: CityPageContent }) {
   const { name, href, postalCode, title, metaDescription, project, optimizedImages } = city;
-  const heroQuote = city.slug === 'gisors' || city.slug === 'cergy';
+  const example = city.slug === 'gisors' || city.slug === 'cergy' ? projectExamples[city.slug] : undefined;
+  const heroQuote = Boolean(example);
   const photo = project?.photo ?? (optimizedImages ? responsiveIllustration : interiorIllustration);
   const questions = getCityQuestions(city);
   const sections = project
@@ -85,8 +104,11 @@ export default function CityPage({ city }: { city: CityPageContent }) {
           breadcrumbParent={serviceAreaHub}
           eyebrow={`${CLIENT.brand} · Artisane peintre`}
           title={<>Artisane peintre <em>à {name}.</em></>}
-          description={<><ServiceLink service="peinture">Peinture intérieure</ServiceLink>, enduits de ratissage, pose de papier peint et vinyle adhésif décoratif.</>}
-          photo={project ? { ...photo, caption: { title: project.title, detail: `Chantier à ${name}` } } : photo}
+          description={example
+            ? <>Léna prépare les murs et les plafonds, réalise les enduits nécessaires et applique la <ServiceLink service="peinture">peinture intérieure</ServiceLink>. Indiquez les pièces, la surface approximative et l’état des supports pour faire chiffrer vos travaux.</>
+            : <><ServiceLink service="peinture">Peinture intérieure</ServiceLink>, enduits de ratissage, pose de papier peint et vinyle adhésif décoratif.</>}
+          photo={example?.photo ?? (project ? { ...photo, caption: { title: project.title, detail: `Chantier à ${name}` } } : photo)}
+          directoryLink={example?.link}
         >
           {heroQuote ? (
             <div id="devis-hero" className={contactStyles.heroQuote} tabIndex={-1}>
